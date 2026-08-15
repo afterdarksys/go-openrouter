@@ -11,6 +11,7 @@ A powerful CLI chatbot built in Go, powered by OpenRouter API with support for m
 - **MCP Helper**: Model Context Protocol guidance and examples
 - **Skill Debugging**: Test and validate your AI skills
 - **API Key Management**: Secure key storage and validation
+- **OpenRouter Explorer**: Query models, pricing, billing credits, key usage, activity, and generation metadata
 
 ## Installation
 
@@ -60,6 +61,7 @@ go build -o chatbot ./cmd/chatbot
 - `/history` - Show conversation history
 - `/model <name>` - Change AI model
 - `/models` - List available models
+- `/openrouter` - Explore OpenRouter models, billing, keys, usage, and activity
 
 ### API Key Management
 
@@ -70,6 +72,22 @@ go build -o chatbot ./cmd/chatbot
 /keys test         # Validate API key
 /keys delete       # Remove API key
 ```
+
+### OpenRouter Explorer
+
+```
+/openrouter help                         # Show explorer help
+/openrouter models claude --sort newest  # Search model catalog
+/openrouter models --free --limit 20     # List free models
+/openrouter models --provider openai --param tools --json
+/openrouter billing                      # Show credits, usage, and remaining balance
+/openrouter key                          # Show current API key usage and limits
+/openrouter keys --disabled              # List account API keys (management key required)
+/openrouter activity --date 2026-08-15   # Show account activity (management key required)
+/openrouter generation <id>              # Show generation usage metadata
+```
+
+`/or` is a short alias for `/openrouter`.
 
 ### Skill Toolkit
 
@@ -180,6 +198,7 @@ The chatbot supports all models available through OpenRouter, including:
 - And many more!
 
 Use `/models` to see the full list of available models.
+Use `/openrouter models` for filtered catalog queries with pricing, context windows, modalities, providers, and supported parameters.
 
 ## Development
 

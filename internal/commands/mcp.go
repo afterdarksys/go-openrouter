@@ -77,7 +77,7 @@ func (m *MCPCommand) explainMCP(ctx context.Context, args []string) error {
 
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║                  MCP Explanation                           ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 
 	systemPrompt := `You are an expert on the Model Context Protocol (MCP).
 MCP is a protocol that enables AI models to securely access context through standardized servers.
@@ -118,7 +118,7 @@ func (m *MCPCommand) serverInfo(ctx context.Context, args []string) error {
 
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║                MCP Server Information                      ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 
 	systemPrompt := `You are an expert on MCP (Model Context Protocol) servers.
 Provide detailed information about MCP servers, including:
@@ -157,7 +157,7 @@ func (m *MCPCommand) toolInfo(ctx context.Context, args []string) error {
 
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║                  MCP Tool Information                      ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 
 	systemPrompt := `You are an expert on MCP (Model Context Protocol) tools.
 Provide detailed information about MCP tools, including:
@@ -196,7 +196,7 @@ func (m *MCPCommand) resourceInfo(ctx context.Context, args []string) error {
 
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║               MCP Resource Information                     ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 
 	systemPrompt := `You are an expert on MCP (Model Context Protocol) resources.
 Provide detailed information about MCP resources, including:
@@ -235,7 +235,7 @@ func (m *MCPCommand) generateExample(ctx context.Context, args []string) error {
 
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║                MCP Implementation Example                  ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 
 	systemPrompt := `You are an expert MCP (Model Context Protocol) developer.
 Generate a complete, working example implementation for the given use case.
@@ -275,7 +275,7 @@ func (m *MCPCommand) validateConfig(ctx context.Context, args []string) error {
 
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║              MCP Configuration Validation                  ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 
 	systemPrompt := `You are an expert on MCP (Model Context Protocol) configuration.
 Validate the provided MCP configuration and:
@@ -311,7 +311,7 @@ func (m *MCPCommand) generalQuery(ctx context.Context, args []string) error {
 
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║                      MCP Query                             ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 
 	systemPrompt := `You are an expert on the Model Context Protocol (MCP).
 Answer questions about MCP with detailed, accurate information.

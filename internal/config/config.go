@@ -5,13 +5,14 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 type Config struct {
-	APIKey         string            `json:"api_key"`
-	DefaultModel   string            `json:"default_model"`
-	ConversationHistory []Message    `json:"-"`
-	Skills         map[string]string `json:"skills,omitempty"`
+	APIKey              string            `json:"api_key"`
+	DefaultModel        string            `json:"default_model"`
+	ConversationHistory []Message         `json:"-"`
+	Skills              map[string]string `json:"skills,omitempty"`
 }
 
 type Message struct {
@@ -25,7 +26,7 @@ func getConfigPath() (string, error) {
 		return "", err
 	}
 	configDir := filepath.Join(home, ".config", "openrouter-chatbot")
-	if err := os.MkdirAll(configDir, 0755); err != nil {
+	if err := os.MkdirAll(configDir, 0700); err != nil {
 		return "", err
 	}
 	return filepath.Join(configDir, "config.json"), nil
@@ -46,8 +47,9 @@ func Load() (*Config, error) {
 				DefaultModel: "anthropic/claude-3.5-sonnet",
 				Skills:       make(map[string]string),
 			}
-			// Save it for next time
-			cfg.Save()
+			if err := cfg.Save(); err != nil {
+				return nil, err
+			}
 			return cfg, nil
 		}
 
@@ -73,6 +75,9 @@ func Load() (*Config, error) {
 	if cfg.Skills == nil {
 		cfg.Skills = make(map[string]string)
 	}
+	if strings.TrimSpace(cfg.DefaultModel) == "" {
+		cfg.DefaultModel = "anthropic/claude-3.5-sonnet"
+	}
 
 	cfg.ConversationHistory = make([]Message, 0)
 
@@ -84,7 +89,11 @@ func readLocalAPIKey() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return string(data[:len(data)-1]), nil // Remove trailing newline
+	apiKey := strings.TrimSpace(string(data))
+	if apiKey == "" {
+		return "", fmt.Errorf("local API key file is empty")
+	}
+	return apiKey, nil
 }
 
 func (c *Config) Save() error {
@@ -106,7 +115,7 @@ func (c *Config) Save() error {
 }
 
 func (c *Config) SetAPIKey(key string) error {
-	c.APIKey = key
+	c.APIKey = strings.TrimSpace(key)
 	return c.Save()
 }
 

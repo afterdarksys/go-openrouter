@@ -88,7 +88,7 @@ func (d *DebugCommand) Execute(ctx context.Context, args []string) error {
 func (d *DebugCommand) DebugRequest(ctx context.Context, request interface{}) error {
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║                    Request Debugger                        ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 
 	// Pretty print the request
 	data, err := json.MarshalIndent(request, "", "  ")

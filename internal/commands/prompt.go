@@ -69,7 +69,7 @@ func (p *PromptCommand) analyzePrompt(ctx context.Context, args []string) error 
 
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║                  Prompt Analysis                           ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 
 	systemPrompt := `You are an expert in prompt engineering and AI interaction.
 Analyze the given prompt and provide:
@@ -111,7 +111,7 @@ func (p *PromptCommand) optimizePrompt(ctx context.Context, args []string) error
 
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║                 Prompt Optimization                        ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 
 	systemPrompt := `You are an expert in prompt engineering.
 Given a user's prompt, provide:
@@ -152,7 +152,7 @@ func (p *PromptCommand) generatePrompt(ctx context.Context, args []string) error
 
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║                  Prompt Generation                         ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 
 	systemPrompt := `You are an expert prompt engineer.
 Given a goal, create an effective prompt that would help achieve it.
@@ -196,7 +196,7 @@ func (p *PromptCommand) comparePrompts(ctx context.Context, args []string) error
 
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║                   Prompt Comparison                        ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 
 	systemPrompt := `You are an expert in prompt engineering.
 Compare two prompts and provide:

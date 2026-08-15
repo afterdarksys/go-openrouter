@@ -110,7 +110,7 @@ func (s *SkillCommand) showMenu(ctx context.Context) error {
 func (s *SkillCommand) listSkills() error {
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║                    Configured Skills                      ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 
 	if len(s.config.Skills) == 0 {
 		fmt.Println("No skills configured.")
@@ -324,7 +324,7 @@ func (s *SkillCommand) exportSkills() error {
 
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║                    Export Skills                           ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 
 	for name, prompt := range s.config.Skills {
 		fmt.Printf("# %s\n", name)
@@ -338,7 +338,7 @@ func (s *SkillCommand) exportSkills() error {
 func (s *SkillCommand) importSkills(args []string) error {
 	fmt.Println("\n╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║                    Import Skills                           ║")
-	fmt.Println("╚════════════════════════════════════════════════════════════╝\n")
+	fmt.Print("╚════════════════════════════════════════════════════════════╝\n\n")
 	fmt.Println("Feature coming soon!")
 	fmt.Println("Supported formats: JSON, YAML, plain text")
 	return nil

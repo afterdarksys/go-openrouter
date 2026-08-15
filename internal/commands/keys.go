@@ -141,16 +141,7 @@ func (k *KeysCommand) showKey() error {
 	if len(apiKey) > 20 {
 		fmt.Printf("\nAPI Key: %s...%s\n", apiKey[:8], apiKey[len(apiKey)-8:])
 	} else {
-		fmt.Printf("\nAPI Key: %s\n", apiKey)
-	}
-
-	fmt.Print("\nShow full key? (y/N): ")
-	scanner := bufio.NewScanner(os.Stdin)
-	if scanner.Scan() {
-		response := strings.ToLower(strings.TrimSpace(scanner.Text()))
-		if response == "y" || response == "yes" {
-			fmt.Printf("\nFull API Key: %s\n", apiKey)
-		}
+		fmt.Println("\nAPI Key: [configured]")
 	}
 
 	return nil

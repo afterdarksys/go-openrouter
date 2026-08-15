@@ -7,10 +7,10 @@ import (
 
 // Skill represents an OpenRouter skill configuration
 type Skill struct {
-	Name        string `json:"name"`
-	Description string `json:"description"`
-	Prompt      string `json:"prompt"`
-	Model       string `json:"model,omitempty"`
+	Name        string                 `json:"name"`
+	Description string                 `json:"description"`
+	Prompt      string                 `json:"prompt"`
+	Model       string                 `json:"model,omitempty"`
 	Parameters  map[string]interface{} `json:"parameters,omitempty"`
 }
 
@@ -23,10 +23,10 @@ type SkillExecutionRequest struct {
 
 // SkillExecutionResponse represents the response from executing a skill
 type SkillExecutionResponse struct {
-	Output      string                 `json:"output"`
-	TokensUsed  int                    `json:"tokens_used"`
-	Model       string                 `json:"model"`
-	Metadata    map[string]interface{} `json:"metadata,omitempty"`
+	Output     string                 `json:"output"`
+	TokensUsed int                    `json:"tokens_used"`
+	Model      string                 `json:"model"`
+	Metadata   map[string]interface{} `json:"metadata,omitempty"`
 }
 
 // ExecuteSkill executes a skill using OpenRouter
@@ -39,7 +39,7 @@ func (c *Client) ExecuteSkill(ctx context.Context, skill *Skill, input string) (
 	// Build the prompt with skill context
 	systemPrompt := skill.Prompt
 	if skill.Description != "" {
-		systemPrompt = fmt.Sprintf("%s\n\nDescription: %s", skill.Description, skill.Prompt)
+		systemPrompt = fmt.Sprintf("%s\n\nDescription: %s", skill.Prompt, skill.Description)
 	}
 
 	messages := []Message{
@@ -67,8 +67,8 @@ func (c *Client) ExecuteSkill(ctx context.Context, skill *Skill, input string) (
 		TokensUsed: resp.Usage.TotalTokens,
 		Model:      resp.Model,
 		Metadata: map[string]interface{}{
-			"finish_reason": resp.Choices[0].FinishReason,
-			"prompt_tokens": resp.Usage.PromptTokens,
+			"finish_reason":     resp.Choices[0].FinishReason,
+			"prompt_tokens":     resp.Usage.PromptTokens,
 			"completion_tokens": resp.Usage.CompletionTokens,
 		},
 	}, nil

@@ -22,5 +22,5 @@ config.json
 openrouter_api
 
 # Build artifacts
-chatbot
-go-openrouter-chatbot
+/chatbot
+/go-openrouter-chatbot
